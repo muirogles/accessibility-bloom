@@ -217,8 +217,11 @@ La flor se abre cuando es verdad que está abierta.
 - El Árbol de Accesibilidad se ve y se descarga en JSON desde «Ver el árbol»,
   en la estación 1: rol, nombre, origen del nombre, estado, acción e
   identificador de cada nodo, con la misma poda que aplica el navegador.
-- La ficha del inspector muestra también la acción que el árbol ofrece
-  para cada nodo (press, jump, check, uncheck, activate, open).
+- La ficha del inspector da siempre rol, nombre, estados y la acción que
+  el árbol ofrece para cada nodo (press, jump, check, uncheck, activate,
+  open); el resto (origen del nombre, descripción, propiedades, nodo padre,
+  orden de foco) está en «Más propiedades», un <details> nativo abierto de
+  serie en pantallas altas.
 - Región aria-live="polite" con el relato de cada cambio de estado.
 
 ## Garantías de accesibilidad
