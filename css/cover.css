@@ -964,7 +964,7 @@ html[data-xray="on"] .cover__tools {
     line-height: var(--type-title-lh);
   }
   .cover__sub {
-    max-width: calc(var(--h-rose) * var(--phi));
+    max-width: calc(var(--sub-measure) * 1em);
     font-size: var(--type-subhead);
     line-height: var(--type-subhead-lh);
   }
@@ -976,8 +976,10 @@ html[data-xray="on"] .cover__tools {
    ------------------------------------------------------------ */
 @media (min-width: 64rem) {
   .cover {
-    /* The radial composition is desktop-only and width-scaled. */
-    height: calc(100dvh - var(--artwork-margin) - var(--artwork-frame));
+    /* The radial composition is desktop-only: width sets its scale,
+       height fits it (--fit). One viewport tall; the paint makes it
+       taller only when the fit reaches its 1/φ floor. */
+    height: auto;
     min-height: calc(100dvh - var(--artwork-margin) - var(--artwork-frame));
     overflow: clip;
   }
@@ -989,40 +991,145 @@ html[data-xray="on"] .cover__tools {
     --reach: calc(var(--space-6) + var(--space-5) + var(--space-1) + var(--space-20) + var(--space-3));
     --ring-x: calc(2 * var(--phi) * cos(18deg) + var(--phi) / 2);
     --h-fit: calc((50cqw - var(--reach)) / var(--ring-x));
-    --h-rose: max(
+    /* Full size: what the width and the type ask for. A heart holds its
+       words when the farthest corner of their block, plus one module of
+       air, stays inside the ring's ink: R ≥ hypot(w/2, h/2) + air + stroke.
+       The measures are the widest line of each block in em, read in the
+       browser at full size (Space Grotesk; the title's −0.03em tracking
+       included): «Accessibility» 5.815 em, «El cultivo» 4.398 em. */
+    --title-measure: 5.815;
+    --label-measure: 4.398;
+    --text-air: var(--space-1);
+    --title-block: calc(
+      2 * var(--type-title-lh) + var(--space-1) + 2 * var(--type-subhead-lh)
+    );
+    --h-rose-full: max(
       var(--h-fit),
-      calc(var(--type-title-lh) * var(--phi) * var(--phi) + var(--space-2))
+      calc(var(--type-title-lh) * var(--phi) * var(--phi) + var(--space-2)),
+      calc(
+        hypot(var(--title-measure) * var(--type-title) / 2, var(--title-block) / 2)
+        + var(--text-air) + var(--paint-thick)
+      )
     );
-    --h-ch: max(
+    --h-ch-full: max(
       var(--h-fit),
-      calc((var(--type-heading-lh) * var(--phi) + var(--half)) * 2)
+      calc((var(--type-heading-lh) * var(--phi) + var(--half)) * 2),
+      calc(2 * (
+        hypot(var(--label-measure) * var(--type-heading) / 2, var(--type-heading-lh) / 2)
+        + var(--text-air) + var(--paint-thin)
+      ))
     );
-    --h: var(--h-ch);
-    --dist-near: calc(
-      (2 * var(--phi) - 1 / (var(--phi) * var(--phi)))
-      * var(--h-fit) / var(--h-ch)
-    );
-    --dist-far: calc(2 * var(--phi) * var(--h-fit) / var(--h-ch));
+    /* Distances are ratios of h_ch: read at full size, they hold at any
+       fit. The ring keeps its φ distances (2φ − 1/φ², 2φ) and moves out
+       by exactly what the crown grows when the rose is larger than the
+       chapters: (c1 + 1/φ)·(h_rose/h_ch − 1). Every leaf tip then keeps
+       its gap to the crown, and each vine stays tangent at both ends.
+       Width no longer bends the ring: --fit scales it whole. */
+    --rose-ratio: tan(atan2(var(--h-rose-full), var(--h-ch-full)));
+    --ring-grow: calc((var(--c1) + var(--rho1)) * (var(--rose-ratio) - 1));
+    --dist-near: calc(2 * var(--phi) - 1 / (var(--phi) * var(--phi)) + var(--ring-grow));
+    --dist-far: calc(2 * var(--phi) + var(--ring-grow));
     --menu-clearance: calc(
-      var(--h-rose) - var(--space-3)
-      + var(--h-ch) / 2
+      var(--h-rose-full) - var(--space-3)
+      + var(--h-ch-full) / 2
       + var(--space-1)
     );
     --dist-near-menu: max(
       var(--dist-near),
-      calc(var(--menu-clearance) / (cos(54deg) * var(--h-ch)))
+      calc(var(--menu-clearance) / (cos(54deg) * var(--h-ch-full)))
     );
     --dist-far-menu: max(
       var(--dist-far),
-      calc(var(--menu-clearance) / (cos(18deg) * var(--h-ch)))
+      calc(var(--menu-clearance) / (cos(18deg) * var(--h-ch-full)))
     );
+    /* FIT TO HEIGHT. The ring is centred at half the stage; each reach
+       below is measured from that centre at full size, open menus
+       included, so opening one never resizes the painting.
+         up:    the yellow tip, φ²·h_rose; or the first station of a near
+                chapter, at sin 54° of its distance plus a row (2/φ·hc)
+                plus half a bloom.
+         down:  the lower crown circles, c1·sin 72° + 1/φ, over the tools'
+                band (tools keep full size, beside the stem); or the last
+                station of a far chapter, at sin 18°.
+       --fit is the smallest of half-stage / reach (tan∘atan2 turns two
+       lengths into their ratio), never above 1 and never under 1/φ: past
+       that, the stage grows and the page scrolls instead. Every [data-scale]
+       piece reads the grid times --fit, and h is multiplied by it too:
+       the whole painting is one similarity, φ and every angle intact. */
+    --stage-half: calc((100dvh - var(--artwork-margin) - var(--artwork-frame)) / 2);
+    --stage-air: var(--space-2);
+    --tools-band: calc(var(--space-3) + var(--touch) + var(--space-2));
+    /* The tools' top edge: their bottom gap and one target, no air. */
+    --tools-top: calc(var(--space-3) + var(--touch));
+    --reach-up: max(
+      calc(var(--phi) * var(--phi) * var(--h-rose-full)),
+      calc(
+        var(--h-ch-full) * (var(--dist-near-menu) * sin(54deg) + 1 / var(--phi))
+        + var(--space-8) / 2
+      )
+    );
+    --reach-crown: calc((var(--c1) * sin(72deg) + var(--rho1)) * var(--h-rose-full));
+    --reach-down: calc(
+      var(--h-ch-full) * (var(--dist-far-menu) * sin(18deg) + 1 / var(--phi))
+      + var(--space-8) / 2
+    );
+    /* side: a far chapter at cos 18° of its distance, its station at the
+       bud (φ²·hc), then the open link: half a bloom, its two paddings and
+       the longest name, «Percepción» (5.431 em, measured like the above).
+       While the width rules h (h-fit), this already fits: the term only
+       acts when the type floors make the hearts larger than the width. */
+    --name-measure: 5.431;
+    --reach-side: calc(
+      var(--dist-far-menu) * cos(18deg) * var(--h-ch-full)
+      + var(--h-ch-full) * var(--phi) * var(--phi) / 2
+      + var(--space-8) / 2 + 2 * var(--space-1)
+      + var(--name-measure) * var(--type-heading)
+    );
+    --fit-side: tan(atan2(calc(50cqw - var(--stage-air)), var(--reach-side)));
+    --fit-centred: min(
+      tan(atan2(calc(var(--stage-half) - var(--stage-air)), var(--reach-up))),
+      tan(atan2(calc(var(--stage-half) - var(--tools-band)), var(--reach-crown))),
+      tan(atan2(calc(var(--stage-half) - var(--stage-air)), var(--reach-down))),
+      var(--fit-side)
+    );
+    /* LOWERED. When centring would take the navigation under body size
+       (fit < body / heading = 16/24), the ring leaves the centre and
+       sits lower on its stem instead: the whole stage height is shared
+       by the reach up and the deeper reach down, the crown may come
+       down to the tools' top edge. Only that gain is taken, up to the
+       body-size fit: the cover stays one screen, tools in sight. */
+    --fit-body: tan(atan2(var(--type-body), var(--type-heading)));
+    --fit-lowered: min(
+      tan(atan2(calc(2 * var(--stage-half) - 2 * var(--stage-air)), calc(var(--reach-up) + var(--reach-down)))),
+      tan(atan2(calc(2 * var(--stage-half) - var(--stage-air) - var(--tools-top)), calc(var(--reach-up) + var(--reach-crown)))),
+      var(--fit-side),
+      var(--fit-body)
+    );
+    --fit: clamp(1 / var(--phi), max(var(--fit-centred), var(--fit-lowered)), 1);
+    /* The subtitle's measure in its own em: it wraps as at full size
+       whatever step its type rounds to. */
+    --sub-measure: tan(atan2(calc(var(--h-rose-full) * var(--phi)), var(--type-subhead)));
+    --h-rose: calc(var(--h-rose-full) * var(--fit));
+    --h-ch: calc(var(--h-ch-full) * var(--fit));
+    --h: var(--h-ch);
+    /* What the ring takes above its centre and below it at this fit. */
+    --take-up: calc(var(--reach-up) * var(--fit) + var(--stage-air));
+    --take-down: max(
+      calc(var(--reach-down) * var(--fit) + var(--stage-air)),
+      calc(var(--reach-crown) * var(--fit) + var(--tools-top))
+    );
+    /* Below 1/φ (very short windows) the stage holds the painting at
+       that fit and grows; the page scrolls. */
+    --stage-need: calc(var(--take-up) + var(--take-down));
     /* A normalized inset shared by station buds and their tendril endpoints. */
     --menu-inset: 0;
-    --oy: 50cqh;
+    /* Centred while it fits; otherwise as low as the top needs, never
+       past what the bottom allows (if both clash, the top wins). */
+    --oy: clamp(var(--take-up), 50cqh, calc(100cqh - var(--take-down)));
     /* Height stays definite for the established radial centre. */
     container-type: size;
     padding: 0;
-    height: 100%;
+    height: max(calc(2 * var(--stage-half)), var(--stage-need));
     min-height: 0;
   }
 
@@ -1161,7 +1268,7 @@ html[data-xray="on"] .cover__tools {
 @media (min-width: 64rem) and (max-width: 68rem) {
   /* Keep the side menu rows inside the frame near the radial breakpoint. */
   .cover__paint {
-    --menu-inset: calc(var(--space-1) * var(--phi) * var(--phi) / var(--h-ch));
+    --menu-inset: calc(var(--space-1) * var(--phi) * var(--phi) / var(--h-ch-full));
   }
 }
 

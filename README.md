@@ -55,7 +55,10 @@ encima del lienzo: el inspector no aparece en ella. Se lee con Kandinsky,
   pétalo de la corona mide h y es más ancho justo en el borde del
   corazón: blanco sobre cada voz y verde en cada hueco.
 - **Los capítulos** son cuatro flores menores, separadas de la grande
-  (arriba a h·(2φ − 1/φ²), abajo a h·2φ), con títulos cortos: *El árbol*,
+  (arriba a h·(2φ − 1/φ²), abajo a h·2φ; si el corazón es mayor que los
+  capítulos, el anillo se aleja justo lo que crece la corona,
+  (c1 + 1/φ)·(h_rosa/h_capítulo − 1), y cada hoja y cada tangencia se
+  conservan), con títulos cortos: *El árbol*,
   *El nodo*, *El pulso* y *El cultivo*. Cada uno es un botón desplegable
   dentro de su encabezado (patrón acordeón de la APG), con aro azul de
   botón y **tres pétalos a 36°** (el ángulo del pentágono). Cerrado, del
@@ -80,7 +83,22 @@ encima del lienzo: el inspector no aparece en ella. Se lee con Kandinsky,
   son un solo trazo.
 
 Todo sale de un radio, h, con φ, √5 y trigonometría CSS: ninguna unión a
-ojo. La teoría no se escribe en pantalla: la imagen tiene un nombre
+ojo.
+
+**Cabe en una pantalla, también en las bajas.** En escritorio la flor mide
+lo que sube (la punta amarilla o un menú abierto), lo que baja y lo que
+se abre a los lados, siempre con los menús abiertos, para que abrir uno no
+cambie el cuadro. Si no cabe, toda la pintura se reduce por **un único
+factor**, `--fit` (el menor de alto / alcance, como razón `tan(atan2())`):
+la flor, la corona, los capítulos y su letra se escalan juntos, así que
+φ, los ángulos y las tangencias quedan intactos. La letra se redondea a la
+escala (pasos de 4 px por debajo de 24, de 8 px desde 24) y el texto
+guarda siempre aire hasta su aro. Cuando centrada no cabría sin bajar la
+navegación del tamaño de cuerpo (`--fit` < 16/24), la flor **baja sobre
+su tallo** en vez de encogerse más: la portada sigue siendo una pantalla,
+los botones se ven y el panel en vivo empieza en la sección siguiente.
+Solo en ventanas de menos de ~550 px de alto la portada crece y la página
+se desplaza. Trazos, objetivos táctiles, foco y botones no se escalan. La teoría no se escribe en pantalla: la imagen tiene un nombre
 («Flor de cinco voces») y una cartela enlazada con `aria-describedby`, y
 lo demás se cuenta en la charla y está en la bibliografía.
 
@@ -133,8 +151,11 @@ sistema pide menos movimiento, nada se mueve y las voces suenan igual.
   estado con `aria-pressed`; los capítulos de la portada son
   desplegables con `aria-expanded`; los botones de la estación del rol
   también son conmutadores con `aria-pressed`; las casillas, `checked` nativo; los radios, agrupados en
-  `fieldset`; el riego, `aria-invalid` solo mientras el error existe y
-  `aria-describedby` hacia ayuda y error; la corona, `aria-current` en la
+  `fieldset`; el riego, `aria-invalid` solo mientras el error existe,
+  `aria-describedby` hacia ayuda y error, y el error se oye una sola vez
+  (si el foco vuelve al campo, lo lee el campo; si ya estaba en él, o si
+  envía un agente, que nunca mueve el foco de la persona, lo dice la
+  región viva); la corona, `aria-current` en la
   sección visible.
 
 ## La escalera del nombre
@@ -338,12 +359,15 @@ título, hueco entre orillas, línea del tronco, colores forzados…) →
 **de componente** (`--branch-*`, `--note-*`, `--flower-*`…, declaradas
 al principio de cada componente y que solo citan las anteriores).
 
-- **Espacios**, siempre múltiplos de 8 px, escritos en rem (`--unit:
-  0.5rem`), para que el zoom lo agrande todo a la vez.
+- **Espacios**, siempre múltiplos de 8 px, escritos en rem (`--unit-base:
+  0.5rem`), para que el zoom lo agrande todo a la vez. La retícula que
+  leen espacios y letra es `--unit = --unit-base · --fit`: vale 1 en toda
+  la obra salvo dentro de `[data-scale]` (la flor de la portada), donde
+  la escala cabe en pantallas bajas sin romper proporciones.
 - **Letra**, en la escala 12 · 16 · 20 · 24 · 32 · 40 · 48 · 64 · 80, y
   **todo interlineado en la retícula** (16, 24, 32…): cada línea ocupa un
   número entero de módulos.
-- **Trazos**, fracciones del módulo en potencias de 2 (`--unit` / 8, / 4,
+- **Trazos**, fracciones del módulo en potencias de 2 (`--unit-base` / 8, / 4,
   / 2 y el módulo entero: 1 · 2 · 4 · 8 px con la raíz a 16 px). Son
   relativos como todo lo demás: crecen con la letra de quien lee. El foco
   es `--stroke-4`.
