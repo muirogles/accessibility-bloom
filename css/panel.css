@@ -325,6 +325,28 @@
   overflow-wrap: anywhere;
 }
 
+/* «Más propiedades»: a native disclosure (summary is its button, with
+   its expanded state). Its triangle is the tree's own ▸ / ▾; one tree
+   row high, so it is a target above 24 px like the rest of the panel. */
+.card__more {
+  margin-top: var(--space-1);
+}
+
+.card__summary {
+  min-height: var(--panel-row);
+  padding-block: var(--space-1);
+  font-family: var(--font-display);
+  font-weight: var(--fw-semibold);
+  font-size: var(--type-label);
+  line-height: var(--type-label-lh);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.card__more > .card__dl {
+  margin-top: 0;
+}
+
 /* ============================================================
    ≥ 64rem: the dialog dissolves and the aside sticks
    ============================================================ */
