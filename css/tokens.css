@@ -68,63 +68,11 @@
   --sys-highlight: highlight;
   --sys-gray-text: graytext;
 
-  /* --- The grid: one 8 px module --- */
-  --unit: 0.5rem;
-  --space-0: 0;
-  --space-1: calc(var(--unit) * 1);    /*   8 */
-  --space-2: calc(var(--unit) * 2);    /*  16 */
-  --space-3: calc(var(--unit) * 3);    /*  24 */
-  --space-4: calc(var(--unit) * 4);    /*  32 */
-  --space-5: calc(var(--unit) * 5);    /*  40 */
-  --space-6: calc(var(--unit) * 6);    /*  48 */
-  --space-7: calc(var(--unit) * 7);    /*  56 */
-  --space-8: calc(var(--unit) * 8);    /*  64 */
-  --space-9: calc(var(--unit) * 9);    /*  72 */
-  --space-10: calc(var(--unit) * 10);  /*  80 */
-  --space-12: calc(var(--unit) * 12);  /*  96 */
-  --space-14: calc(var(--unit) * 14);  /* 112 */
-  --space-16: calc(var(--unit) * 16);  /* 128 */
-  --space-20: calc(var(--unit) * 20);  /* 160 */
-  --space-24: calc(var(--unit) * 24);  /* 192 */
-  --space-32: calc(var(--unit) * 32);  /* 256 */
-  --space-40: calc(var(--unit) * 40);  /* 320 */
-  --space-44: calc(var(--unit) * 44);  /* 352 */
-  --space-48: calc(var(--unit) * 48);  /* 384 */
-  --space-56: calc(var(--unit) * 56);  /* 448 */
-  --space-64: calc(var(--unit) * 64);  /* 512 */
-  --space-72: calc(var(--unit) * 72);  /* 576 */
-  --space-80: calc(var(--unit) * 80);  /* 640 */
-  --space-96: calc(var(--unit) * 96);  /* 768 */
-  --space-100: calc(var(--unit) * 100); /* 800 */
-  --space-120: calc(var(--unit) * 120); /* 960 */
-  --space-200: calc(var(--unit) * 200); /* 1600 */
+  /* --- The grid: one 8 px module. --unit itself, and everything built
+     from it for space and type, lives in THE SCALABLE GRID below. --- */
+  --unit-base: 0.5rem;
   /* --- The golden ratio: the cover's and the map's one proportion --- */
   --phi: 1.6180340;
-
-  /* the half-step: type, line-height and offsets only, never gaps */
-  --half: calc(var(--unit) / 2);       /*   4 */
-
-  /* --- Type scale (8 with a 4 half-step) --- */
-  --fs-12: calc(var(--unit) * 1.5);
-  --fs-16: calc(var(--unit) * 2);
-  --fs-20: calc(var(--unit) * 2.5);
-  --fs-24: calc(var(--unit) * 3);
-  --fs-32: calc(var(--unit) * 4);
-  --fs-40: calc(var(--unit) * 5);
-  --fs-48: calc(var(--unit) * 6);
-  --fs-64: calc(var(--unit) * 8);
-  --fs-80: calc(var(--unit) * 10);
-  --fs-160: calc(var(--unit) * 20);
-  /* line-heights: always whole modules */
-  --lh-16: var(--space-2);
-  --lh-24: var(--space-3);
-  --lh-32: var(--space-4);
-  --lh-40: var(--space-5);
-  --lh-48: var(--space-6);
-  --lh-56: var(--space-7);
-  --lh-72: calc(var(--unit) * 9);
-  --lh-88: calc(var(--unit) * 11);
-  --lh-160: var(--space-20);
 
   /* --- Families and weights --- */
   --ff-display: 'Space Grotesk', sans-serif;
@@ -140,16 +88,13 @@
 
   /* --- Strokes: fractions of the unit, powers of two (1 · 2 · 4 · 8
      at the default 16 px root). Relative like everything else: they
-     grow with the reader's font size and stay whole pixels at 100 %. --- */
-  --stroke-1: calc(var(--unit) / 8);
-  --stroke-2: calc(var(--unit) / 4);
-  --stroke-4: calc(var(--unit) / 2);
-  --stroke-8: var(--unit);
+     grow with the reader's font size and stay whole pixels at 100 %.
+     Read from --unit-base: a scaled grid keeps its ink whole. --- */
+  --stroke-1: calc(var(--unit-base) / 8);
+  --stroke-2: calc(var(--unit-base) / 4);
+  --stroke-4: calc(var(--unit-base) / 2);
+  --stroke-8: var(--unit-base);
 
-  /* --- Radii --- */
-  --radius-1: var(--half);             /* 4: code and key corners */
-  --radius-2: var(--space-1);          /* 8 */
-  --radius-pill: var(--space-4);       /* 32: controls */
   --radius-round: 50%;
 
   /* --- Time: doubling steps, like the grid --- */
@@ -231,33 +176,10 @@
   --link-active: var(--red-text);
   --focus: var(--ink);
 
-  /* --- Type by role: size / line-height --- */
+  /* --- Families by role --- */
   --font-display: var(--ff-display);
   --font-body: var(--ff-body);
   --font-mono: var(--ff-mono);
-  --type-numeral: var(--fs-160);  --type-numeral-lh: var(--lh-160);  /* the plate's station numeral */
-  --type-display: var(--fs-64);   --type-display-lh: var(--lh-72);   /* plate title: read from the back of the room */
-  --type-title: var(--fs-40);     --type-title-lh: var(--lh-48);
-  --type-heading: var(--fs-24);   --type-heading-lh: var(--lh-32);
-  --type-lead: var(--fs-24);      --type-lead-lh: var(--lh-32);      /* the one sentence each plate states */
-  --type-subhead: var(--fs-20);   --type-subhead-lh: var(--lh-24);
-  --type-body: var(--fs-16);      --type-body-lh: var(--lh-24);
-  /* What the room reads under the headline: each plate's invitation,
-     figure captions and live readouts. Never under body size: in a
-     projected room, 12 px is not read from the seats. */
-  --type-caption: var(--fs-16);   --type-caption-lh: var(--lh-24);
-  /* Reference details read up close: WCAG ids, frequencies, code tags,
-     the inspector's rows */
-  --type-label: var(--fs-12);     --type-label-lh: var(--lh-16);
-
-  /* --- Gaps by role --- */
-  --gap-2xs: var(--space-1);      /*  8: a thing and its label */
-  --gap-xs: var(--space-2);       /* 16: lines of one block */
-  --gap-s: var(--space-3);        /* 24: sibling blocks */
-  --gap-m: var(--space-4);        /* 32 */
-  --gap-l: var(--space-6);        /* 48: the two banks of the trunk */
-  --gap-xl: var(--space-8);       /* 64 */
-  --gap-2xl: var(--space-12);     /* 96 */
 
   /* --- Strokes by role --- */
   --stroke-hair: var(--stroke-1);
@@ -288,16 +210,148 @@
   --forced-focus: var(--sys-highlight);
   --forced-unavailable: var(--sys-gray-text);   /* a control that cannot act now */
 
-  /* --- Accessibility guarantees --- */
-  --touch: var(--space-6);        /* 48 px: above the 44 of 2.5.5 */
+  /* --- Accessibility guarantees: read from --unit-base, so a scaled
+     grid never shrinks a target or a focus ring --- */
+  --touch: calc(var(--unit-base) * 6);  /* 48 px: above the 44 of 2.5.5 */
   --focus-width: var(--stroke-4);
-  --focus-offset: var(--half);
+  --focus-offset: calc(var(--unit-base) / 2);
 
-  /* --- Shared geometry: the trunk's axis in the layout grid --- */
-  --panel-col: var(--space-40);
-  --canvas-pad: var(--space-2);
-  --gap-canvas: var(--space-3);
+  /* --- Shared geometry: the trunk's axis in the layout grid. Read
+     from --unit-base: the trunk is never scaled. --- */
+  --panel-col: calc(var(--unit-base) * 40);
+  --canvas-pad: calc(var(--unit-base) * 2);
+  --gap-canvas: calc(var(--unit-base) * 3);
   --trunk-center: calc(var(--canvas-pad) + (100% - 2 * var(--canvas-pad) - var(--panel-col) - var(--gap-canvas)) / 2);
+}
+
+/* ============================================================
+   THE SCALABLE GRID — space and type, all from one --unit.
+   :root reads it at 8 px. An element marked [data-scale] reads it
+   again times --fit (a number, 1 unless a component computes it), so
+   everything inside that element scales by one factor: a similarity,
+   where every ratio, φ and angle stays exact.
+   Strokes, targets, focus and the trunk's geometry read --unit-base
+   above, and are never scaled.
+   ============================================================ */
+@property --fit { syntax: '<number>'; inherits: true; initial-value: 1; }
+
+:root,
+[data-scale] {
+  /* The fallback keeps the grid whole where @property is not supported. */
+  --unit: calc(var(--unit-base) * var(--fit, 1));
+  --space-0: 0;
+  --space-1: calc(var(--unit) * 1);    /*   8 */
+  --space-2: calc(var(--unit) * 2);    /*  16 */
+  --space-3: calc(var(--unit) * 3);    /*  24 */
+  --space-4: calc(var(--unit) * 4);    /*  32 */
+  --space-5: calc(var(--unit) * 5);    /*  40 */
+  --space-6: calc(var(--unit) * 6);    /*  48 */
+  --space-7: calc(var(--unit) * 7);    /*  56 */
+  --space-8: calc(var(--unit) * 8);    /*  64 */
+  --space-9: calc(var(--unit) * 9);    /*  72 */
+  --space-10: calc(var(--unit) * 10);  /*  80 */
+  --space-12: calc(var(--unit) * 12);  /*  96 */
+  --space-14: calc(var(--unit) * 14);  /* 112 */
+  --space-16: calc(var(--unit) * 16);  /* 128 */
+  --space-20: calc(var(--unit) * 20);  /* 160 */
+  --space-24: calc(var(--unit) * 24);  /* 192 */
+  --space-32: calc(var(--unit) * 32);  /* 256 */
+  --space-40: calc(var(--unit) * 40);  /* 320 */
+  --space-44: calc(var(--unit) * 44);  /* 352 */
+  --space-48: calc(var(--unit) * 48);  /* 384 */
+  --space-56: calc(var(--unit) * 56);  /* 448 */
+  --space-64: calc(var(--unit) * 64);  /* 512 */
+  --space-72: calc(var(--unit) * 72);  /* 576 */
+  --space-80: calc(var(--unit) * 80);  /* 640 */
+  --space-96: calc(var(--unit) * 96);  /* 768 */
+  --space-100: calc(var(--unit) * 100); /* 800 */
+  --space-120: calc(var(--unit) * 120); /* 960 */
+  --space-200: calc(var(--unit) * 200); /* 1600 */
+  /* the half-step: type, line-height and offsets only, never gaps */
+  --half: calc(var(--unit) / 2);       /*   4 */
+
+  /* --- Type scale (8 with a 4 half-step) --- */
+  --fs-12: calc(var(--unit) * 1.5);
+  --fs-16: calc(var(--unit) * 2);
+  --fs-20: calc(var(--unit) * 2.5);
+  --fs-24: calc(var(--unit) * 3);
+  --fs-32: calc(var(--unit) * 4);
+  --fs-40: calc(var(--unit) * 5);
+  --fs-48: calc(var(--unit) * 6);
+  --fs-64: calc(var(--unit) * 8);
+  --fs-80: calc(var(--unit) * 10);
+  --fs-160: calc(var(--unit) * 20);
+  /* line-heights: always whole modules */
+  --lh-16: var(--space-2);
+  --lh-24: var(--space-3);
+  --lh-32: var(--space-4);
+  --lh-40: var(--space-5);
+  --lh-48: var(--space-6);
+  --lh-56: var(--space-7);
+  --lh-72: calc(var(--unit) * 9);
+  --lh-88: calc(var(--unit) * 11);
+  --lh-160: var(--space-20);
+
+  /* --- Radii --- */
+  --radius-1: var(--half);             /* 4: code and key corners */
+  --radius-2: var(--space-1);          /* 8 */
+  --radius-pill: var(--space-4);       /* 32: controls */
+
+  /* --- Type by role: size / line-height --- */
+  --type-numeral: var(--fs-160);  --type-numeral-lh: var(--lh-160);  /* the plate's station numeral */
+  --type-display: var(--fs-64);   --type-display-lh: var(--lh-72);   /* plate title: read from the back of the room */
+  --type-title: var(--fs-40);     --type-title-lh: var(--lh-48);
+  --type-heading: var(--fs-24);   --type-heading-lh: var(--lh-32);
+  --type-lead: var(--fs-24);      --type-lead-lh: var(--lh-32);      /* the one sentence each plate states */
+  --type-subhead: var(--fs-20);   --type-subhead-lh: var(--lh-24);
+  --type-body: var(--fs-16);      --type-body-lh: var(--lh-24);
+  /* What the room reads under the headline: each plate's invitation,
+     figure captions and live readouts. Never under body size: in a
+     projected room, 12 px is not read from the seats. */
+  --type-caption: var(--fs-16);   --type-caption-lh: var(--lh-24);
+  /* Reference details read up close: WCAG ids, frequencies, code tags,
+     the inspector's rows */
+  --type-label: var(--fs-12);     --type-label-lh: var(--lh-16);
+
+  /* --- Gaps by role --- */
+  --gap-2xs: var(--space-1);      /*  8: a thing and its label */
+  --gap-xs: var(--space-2);       /* 16: lines of one block */
+  --gap-s: var(--space-3);        /* 24: sibling blocks */
+  --gap-m: var(--space-4);        /* 32 */
+  --gap-l: var(--space-6);        /* 48: the two banks of the trunk */
+  --gap-xl: var(--space-8);       /* 64 */
+  --gap-2xl: var(--space-12);     /* 96 */
+}
+
+/* A scaled grid keeps its type ON the scale. Each size rounds DOWN to
+   the scale's own step: 4 (the half-step) below 24, 8 from 24 up; each
+   line-height to whole 8 modules. Down, so the text never outgrows the
+   geometry that was scaled for it. A quarter step of tolerance absorbs
+   float error: at --fit 1 every value is exactly the one above.
+   Where round() or sign() is missing, the continuous sizes stay. */
+@supports (width: round(down, 1px, 1px)) and (width: calc(1px * sign(1px))) {
+  [data-scale] {
+    --type-snap-cut: calc(var(--unit-base) * 2.75);   /* 22: between 20 and 24 */
+    --fs-12: round(down, calc(var(--unit) * 1.5 + var(--unit-base) / 4 * (3 + sign(var(--unit) * 1.5 - var(--type-snap-cut))) / 4), calc(var(--unit-base) / 4 * (3 + sign(var(--unit) * 1.5 - var(--type-snap-cut)))));
+    --fs-16: round(down, calc(var(--unit) * 2 + var(--unit-base) / 4 * (3 + sign(var(--unit) * 2 - var(--type-snap-cut))) / 4), calc(var(--unit-base) / 4 * (3 + sign(var(--unit) * 2 - var(--type-snap-cut)))));
+    --fs-20: round(down, calc(var(--unit) * 2.5 + var(--unit-base) / 4 * (3 + sign(var(--unit) * 2.5 - var(--type-snap-cut))) / 4), calc(var(--unit-base) / 4 * (3 + sign(var(--unit) * 2.5 - var(--type-snap-cut)))));
+    --fs-24: round(down, calc(var(--unit) * 3 + var(--unit-base) / 4 * (3 + sign(var(--unit) * 3 - var(--type-snap-cut))) / 4), calc(var(--unit-base) / 4 * (3 + sign(var(--unit) * 3 - var(--type-snap-cut)))));
+    --fs-32: round(down, calc(var(--unit) * 4 + var(--unit-base) / 4 * (3 + sign(var(--unit) * 4 - var(--type-snap-cut))) / 4), calc(var(--unit-base) / 4 * (3 + sign(var(--unit) * 4 - var(--type-snap-cut)))));
+    --fs-40: round(down, calc(var(--unit) * 5 + var(--unit-base) / 4 * (3 + sign(var(--unit) * 5 - var(--type-snap-cut))) / 4), calc(var(--unit-base) / 4 * (3 + sign(var(--unit) * 5 - var(--type-snap-cut)))));
+    --fs-48: round(down, calc(var(--unit) * 6 + var(--unit-base) / 4 * (3 + sign(var(--unit) * 6 - var(--type-snap-cut))) / 4), calc(var(--unit-base) / 4 * (3 + sign(var(--unit) * 6 - var(--type-snap-cut)))));
+    --fs-64: round(down, calc(var(--unit) * 8 + var(--unit-base) / 4), var(--unit-base));
+    --fs-80: round(down, calc(var(--unit) * 10 + var(--unit-base) / 4), var(--unit-base));
+    --fs-160: round(down, calc(var(--unit) * 20 + var(--unit-base) / 4), var(--unit-base));
+    --lh-16: round(down, calc(var(--unit) * 2 + var(--unit-base) / 4), var(--unit-base));
+    --lh-24: round(down, calc(var(--unit) * 3 + var(--unit-base) / 4), var(--unit-base));
+    --lh-32: round(down, calc(var(--unit) * 4 + var(--unit-base) / 4), var(--unit-base));
+    --lh-40: round(down, calc(var(--unit) * 5 + var(--unit-base) / 4), var(--unit-base));
+    --lh-48: round(down, calc(var(--unit) * 6 + var(--unit-base) / 4), var(--unit-base));
+    --lh-56: round(down, calc(var(--unit) * 7 + var(--unit-base) / 4), var(--unit-base));
+    --lh-72: round(down, calc(var(--unit) * 9 + var(--unit-base) / 4), var(--unit-base));
+    --lh-88: round(down, calc(var(--unit) * 11 + var(--unit-base) / 4), var(--unit-base));
+    --lh-160: round(down, calc(var(--unit) * 20 + var(--unit-base) / 4), var(--unit-base));
+  }
 }
 
 /* --- Dichromacy (station 11, «Mirar como»): the same primitives as seen
