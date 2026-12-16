@@ -697,8 +697,12 @@ texto y repetirlo sería ruido. La poda también es real: lo `aria-hidden` y lo
 presentacional no entran, ni lo que no se pinta: un elemento con `hidden`,
 con `display: none` o dentro de un `<details>` cerrado. Cuando un
 desplegable muestra u oculta contenido, el árbol se reconstruye. La
-ficha del nodo da rol, nombre y su origen, descripción, estados,
-propiedades, nodo padre y **orden de foco dinámico (Xº de Y)**. En móvil es
+ficha del nodo da siempre las cuatro respuestas del árbol: rol, nombre,
+estados y acción. El resto —origen del nombre, descripción, propiedades,
+nodo padre, **orden de foco dinámico (Xº de Y)**, etiqueta HTML y si
+tiene el foco— espera en un `<details>` nativo, «Más propiedades»,
+abierto de serie desde 56 rem de alto: en pantallas bajas el árbol
+conserva su sitio. En móvil es
 un `<dialog>` modal; desde 1024 px, columna lateral. Como DevTools, no se
 inspecciona a sí mismo.
 

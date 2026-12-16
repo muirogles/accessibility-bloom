@@ -197,6 +197,12 @@ export function isRendered(el) {
 export function initPanel({ root = document.body } = {}) {
   const cont = document.querySelector('[data-tree]');
   const dl = document.querySelector('[data-card-dl]');
+  const dlMore = document.querySelector('[data-card-dl-more]');
+  // The card always shows the four answers of the tree (role, name,
+  // states, action); the rest waits in a native disclosure, open from
+  // the presentation height (56rem) where the tree keeps its room.
+  const more = document.querySelector('[data-card-more]');
+  if (more && window.matchMedia('(min-height: 56rem)').matches) more.open = true;
   const focusLine = document.querySelector('[data-focus]');
   const shapeMap = new Map();
   const toggles = [];
@@ -382,24 +388,31 @@ export function initPanel({ root = document.body } = {}) {
     const rows = [
       ['Rol', node.role],
       ['Nombre', name || '—'],
+      ['Estados', state || '— (sin estados)'],
+      ['Acción', actionOf(node.el, node.role) || '—']
+    ];
+    const rowsMore = [
       ['Origen del nombre', source],
       ['Descripción', desc || '—'],
-      ['Estados', state || '— (sin estados)'],
-      ['Acción', actionOf(node.el, node.role) || '—'],
       ['Propiedades', props.join(' · ') || '—'],
       ['Nodo padre', parent],
       ['Orden de foco', focusEl],
       ['Etiqueta HTML', '<' + node.el.tagName.toLowerCase() + '>'],
       ['Con foco', document.activeElement === node.el ? 'sí' : 'no']
     ];
-    dl.textContent = '';
-    rows.forEach(([k, v]) => {
-      const dt = document.createElement('dt');
-      dt.textContent = k;
-      const dd = document.createElement('dd');
-      dd.textContent = v;
-      dl.append(dt, dd);
-    });
+    const fill = (list, pairs) => {
+      if (!list) return;
+      list.textContent = '';
+      pairs.forEach(([k, v]) => {
+        const dt = document.createElement('dt');
+        dt.textContent = k;
+        const dd = document.createElement('dd');
+        dd.textContent = v;
+        list.append(dt, dd);
+      });
+    };
+    fill(dl, rows);
+    fill(dlMore, rowsMore);
   }
 
   /* The highlight: one box over the element's real box, in document
