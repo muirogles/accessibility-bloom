@@ -14,6 +14,14 @@
   --panel-indent: var(--space-3);
 }
 
+/* Focus never lands under the floating row (WCAG 2.4.11): the page
+   keeps its height free at the bottom when it scrolls a focused element
+   into view: the row's gap, one target and the same gap above it.
+   With captions on, base.css reserves more. Desk has no floating row. */
+html {
+  scroll-padding-bottom: calc(var(--space-2) + var(--touch) + var(--space-2));
+}
+
 /* The mobile controls share a bottom row so neither covers the cover links.
    Radiografía stays outside the modal so it can turn itself off. */
 .open-controls {
@@ -351,6 +359,10 @@
    ≥ 64rem: the dialog dissolves and the aside sticks
    ============================================================ */
 @media (min-width: 64rem) {
+  html {
+    scroll-padding-bottom: auto;
+  }
+
   .open-controls {
     display: none;
   }
