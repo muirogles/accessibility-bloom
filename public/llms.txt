@@ -51,6 +51,10 @@ flor de enlace que en las láminas (se abre al pasar o enfocar), y cada una
 enciende el pétalo que apunta hacia ella. Las raíces ya no se enlazan desde
 la portada: el tallo lleva a ellas y un tercer enlace de salto las alcanza. El tallo baja y se convierte en el tronco de la obra.
 La imagen tiene nombre y una cartela enlazada con aria-describedby.
+En pantallas bajas la flor entera se reduce por un único factor (--fit),
+así que φ, ángulos y tangencias se conservan; si centrada dejaría la
+navegación por debajo del tamaño de cuerpo, baja sobre su tallo: la
+portada sigue siendo una pantalla y sus botones quedan a la vista.
 Sonido y Animaciones nacen apagados (aria-pressed); con Animaciones la
 flor se abre una vez y, con sonido, cada voz suena con su timbre. Con
 prefers-reduced-motion no se mueve nada.

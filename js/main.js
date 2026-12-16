@@ -177,14 +177,17 @@ if (wateringForm) {
     field.setAttribute('aria-describedby', 'watering-help');
     panel.refresh(field);
   };
-  const fail = (text) => {
+  const fail = (text, byAgent) => {
     okBox.hidden = true;
     errorText.textContent = text;
     errorBox.hidden = false;
     field.setAttribute('aria-invalid', 'true');
     field.setAttribute('aria-describedby', 'watering-help watering-error');
-    announce(text);
-    field.focus();
+    // Said once: moving focus reads the field with its error; when focus
+    // is already there nothing is re-read, so the status says it. An
+    // agent never moves the person's focus: its error is announced.
+    if (byAgent || document.activeElement === field) announce(text);
+    else field.focus();
     panel.refresh(field);
   };
   field.addEventListener('input', () => { if (field.hasAttribute('aria-invalid')) clearError(); });
@@ -197,11 +200,11 @@ if (wateringForm) {
     const value = field.value.trim();
     if (!value) {
       const text = 'Error: falta el correo de contacto. Escribe una dirección con la forma nombre@dominio.com.';
-      fail(text); return reply(text);
+      fail(text, e.agentInvoked); return reply(text);
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)) {
       const text = 'Error: el correo no tiene la forma nombre@dominio.com. Revisa la arroba y el punto.';
-      fail(text); return reply(text);
+      fail(text, e.agentInvoked); return reply(text);
     }
     clearError();
     okBox.hidden = false;
