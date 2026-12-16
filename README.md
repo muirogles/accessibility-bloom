@@ -97,6 +97,14 @@ guarda siempre aire hasta su aro. Cuando centrada no cabría sin bajar la
 navegación del tamaño de cuerpo (`--fit` < 16/24), la flor **baja sobre
 su tallo** en vez de encogerse más: la portada sigue siendo una pantalla,
 los botones se ven y el panel en vivo empieza en la sección siguiente.
+En los móviles más estrechos (de 320 a unos 375 px) los capítulos se
+juntan en vez de cortarse: primero los dos corazones de cada fila se
+acercan hasta ser tangentes sobre el eje del tallo. El triángulo de cada
+capítulo prefiere acercarse al borde (hasta medio módulo) antes que a su
+pétalo, y solo si no cabe se recoge un poco. Ningún triángulo sale de la
+pantalla, ningún enlace abierto cruza el tallo, la línea de cada menú
+termina en el centro de su último capullo, y el corazón con el foco sube por encima de su
+vecino para que su anillo nunca quede debajo.
 Solo en ventanas de menos de ~550 px de alto la portada crece y la página
 se desplaza. Trazos, objetivos táctiles, foco y botones no se escalan. La teoría no se escribe en pantalla: la imagen tiene un nombre
 («Flor de cinco voces») y una cartela enlazada con `aria-describedby`, y
@@ -784,7 +792,10 @@ del código también están en inglés**. El contenido visible, esta guía y
   que llevan significado; el color nunca es el único canal.
 - 100 % teclado, sin trampas, con foco visible incluso cuando el control
   real está oculto dentro de su `<label>`. Enlaces de salto que no se
-  escapan de la pantalla a 320 px.
+  escapan de la pantalla a 320 px. En el móvil, el foco nunca queda bajo
+  los botones flotantes «Radiografía» y «Ver árbol» (2.4.11): la página
+  reserva su altura con `scroll-padding-bottom` al llevar el foco a la
+  vista.
 - Rol, nombre y estado nativos en cada flor; toda figura lleva cartela.
 - Objetivos ≥ 44×44 px; reflow al 400 % y a 320 px sin scroll horizontal.
 - `prefers-reduced-motion`, `prefers-contrast` y `forced-colors` respetados.
