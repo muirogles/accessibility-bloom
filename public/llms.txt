@@ -209,7 +209,7 @@ La flor se abre cuando es verdad que está abierta.
 
 - JSON-LD en la cabecera (y el mismo grafo en artwork.json): VisualArtwork +
   LearningResource (teaches, accessMode, accessibilityFeature,
-  accessibilitySummary, timeRequired) y BreadcrumbList con las doce
+  accessibilitySummary, timeRequired, image con la portada) y BreadcrumbList con las doce
   estaciones del recorrido.
 - El inspector muestra los niveles reales del árbol y también los nodos de
   texto (StaticText) de los nodos sin nombre accesible, que es lo que lee la

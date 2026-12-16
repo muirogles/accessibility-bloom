@@ -641,8 +641,8 @@ Accesibilidad. Es la misma sinestesia, con un lector más. Lo que la obra
 le ofrece, por orden:
 
 1. **Leer.** El árbol, con rol, nombre, estado y acción en cada nodo; el
-   JSON-LD de la cabecera (`VisualArtwork` + `LearningResource` y un
-   `BreadcrumbList` con las doce estaciones; el mismo grafo en `artwork.json`,
+   JSON-LD de la cabecera (`VisualArtwork` + `LearningResource`, con la
+   portada en `image`, y un `BreadcrumbList` con las doce estaciones; el mismo grafo en `artwork.json`,
    enlazado desde la ruta del agente), y el árbol en JSON, que se ve y se
    descarga desde «Ver el árbol», en la estación 1. Esa estación dibuja la
    ruta entera, «Lo que se lleva un agente», de encontrar la página a actuar.
@@ -654,6 +654,13 @@ le ofrece, por orden:
    - `public/ard.json`, el manifiesto *Agentic Resource Discovery*,
      también publicado como `ai-catalog.json` (su nombre anterior), con
      `<link rel="ard">` y `<link rel="ai-catalog">` en el `<head>`.
+
+   - Para personas y redes, el icono y la vista previa del enlace: la
+     flor de la portada en `favicon.svg`, con las mismas reglas y el
+     mismo orden de profundidad (los cinco planos, la corona de diez
+     círculos, sus lentes blancas y verdes y el corazón), `apple-touch-icon.png`,
+     `theme-color` de lino, `canonical` y Open Graph con la portada
+     (1200 × 630) y su texto alternativo en `og:image:alt`.
 
    Van enlazados desde el HTML porque en GitHub Pages la obra vive en una
    subruta, no en la raíz del dominio. Llevan `"specVersion": "1.0"` en la
@@ -733,7 +740,11 @@ accessibility-bloom/
 │   ├── agent-skill.md  # habilidad para agentes: cómo recorrer la obra
 │   ├── artwork.json    # ficha JSON-LD de la obra (mismo grafo que el embebido)
 │   ├── ard.json        # manifiesto ARD (y ai-catalog.json, su nombre anterior)
-│   └── robots.txt
+│   ├── robots.txt
+│   ├── favicon.svg     # el icono: la flor de la portada (lo genera tools/favicon.mjs)
+│   ├── apple-touch-icon.png  # la flor sobre lino, 180 × 180, para la pantalla de inicio
+│   ├── og-image.png    # la portada, 1200 × 630, para la vista previa del enlace
+│   └── qr_accessibility-bloom.png  # el QR de la charla
 ├── css/
 │   ├── tokens.css      # paleta, tokens semánticos y colores de estación
 │   ├── base.css        # reset, tipografía, saltos, foco, preferencias del sistema
@@ -761,7 +772,8 @@ accessibility-bloom/
 ├── vite.config.js      # base relativa para Pages
 ├── README.md
 ├── tools/
-│   └── cvd-palette.mjs # genera las paletas de daltonismo (Machado et al., 2009)
+│   ├── cvd-palette.mjs # genera las paletas de daltonismo (Machado et al., 2009)
+│   └── favicon.mjs     # dibuja el icono con los ángulos y largos de la flor
 └── LICENSE             # CC BY-NC-SA 4.0
 ```
 
