@@ -100,6 +100,7 @@
     + 2 * var(--h) / var(--phi)
     - var(--h)
     + var(--space-4)
+    + var(--space-3)
   );
   /* Hang of an open under-column from the heart centre to the last
      bloom bottom (matches .chapter__stations::before + station--3). */
@@ -108,6 +109,7 @@
     + var(--space-1)
     + var(--half)
     + 2 * var(--h) / var(--phi)
+    + var(--space-3)
   );
   /* Closed stage ends at the far heart centres. Elbow ink may run
      through the lower half of those circles; on open the row drops and
@@ -513,13 +515,29 @@
   --lane: calc(var(--dist-far) * sin(atan(1 / (var(--phi) * var(--phi) * var(--phi) * var(--phi)))));
   /* Full-size cue (--bloom), two modules past the petal tip — closer
      to the stage rail. Desk restores --rf. */
-  --bud: calc(var(--hc) * var(--phi) + var(--space-2));
+  /* NARROW PHONES. The cue's triangle (a quarter of its bloom from its
+     centre) must stay on the stage, half a module from the edge:
+     lane + bud + bloom/4 + half ≤ half the cover. The triangle may come
+     close to the edge; it keeps its two modules from the petal as long
+     as it can. When it would not fit, the gap closes in this order:
+     first the circles come together, until the two hearts are tangent
+     on the stem's axis (lane = hc); then the cue comes in, never past
+     its petal's tip (bud = hc·φ). Wider screens keep the full spread. */
+  --lane-full: calc(var(--lane) * var(--h));
+  --squeeze: clamp(
+    var(--space-0),
+    calc(var(--lane-full) + var(--hc) * var(--phi) + var(--space-2) + var(--bloom) / 4 + var(--half) - 50cqw),
+    calc(var(--lane-full) - var(--hc) + var(--space-2))
+  );
+  --lane-in: min(var(--squeeze), calc(var(--lane-full) - var(--hc)));
+  --lane-x: calc(var(--lane-full) - var(--lane-in));
+  --bud: calc(var(--hc) * var(--phi) + var(--space-2) - (var(--squeeze) - var(--lane-in)));
   --menu-bud: var(--bud);
   /* Extra air above the first under-link so the peduncle does not kiss
      the side petal. Desk side-column ignores this. */
   --hang-pad: var(--half);
   position: absolute;
-  inset-inline-start: calc(50% + var(--dir) * var(--lane) * var(--h));
+  inset-inline-start: calc(50% + var(--dir) * var(--lane-x));
   top: calc(var(--oy) + var(--dist) * sin(var(--g)) * var(--h));
   width: 0;
   height: 0;
@@ -536,22 +554,8 @@
 .chapter--3 { --g: 98deg;  --dist: var(--dist-far);  --dir: -1; --out: 180deg; }
 .chapter--4 { --g: 82deg;  --dist: var(--dist-far);  --dir: 1;  --out: 0deg; }
 @media (max-width: 24rem) {
-  .chapter--3,
-  .chapter--4 {
-    --menu-inset: max(
-      0px,
-      calc(
-        clamp(
-          0px,
-          calc((24rem - 100cqw) / 2),
-          calc(var(--bud) - var(--hc))
-        )
-        - var(--space-2)
-      )
-    );
-    --menu-bud: calc(var(--bud) - var(--menu-inset));
-  }
-
+  /* No inset of their own: the squeeze above keeps every cue and every
+     menu on the stage, and an inset would push the names into the stem. */
   /* A shared label track keeps the lower menus aligned without moving
      their flower markers off the stem. */
   :is(.chapter--3, .chapter--4) .chapter__station {
@@ -591,11 +595,11 @@
   z-index: var(--z-under);
   top: calc(50% - var(--paint-thin) / 2);
   height: var(--paint-thin);
-  width: calc(var(--lane) * var(--h) - var(--stem-w) / 2);
+  width: max(var(--space-0), calc(var(--lane-x) - var(--stem-w) / 2));
   /* dir −1 (left): bar grows toward the stem (inline-end).
      dir +1 (right): bar starts at the stem and meets the heart. */
   inset-inline-start: calc(
-    50% + (-1 * var(--dir) - 1) / 2 * (var(--lane) * var(--h) - var(--stem-w) / 2)
+    50% + (-1 * var(--dir) - 1) / 2 * max(var(--space-0), calc(var(--lane-x) - var(--stem-w) / 2))
   );
   background: var(--line);
   pointer-events: none;
@@ -640,7 +644,12 @@
   font: inherit;
   cursor: pointer;
 }
-.chapter__toggle:focus-visible { outline-offset: var(--space-1); }
+/* The focused heart rises above its neighbours: on narrow phones the
+   two hearts are tangent, and its ring must never pass under the other. */
+.chapter__toggle:focus-visible {
+  z-index: calc(var(--z-float) + 1);
+  outline-offset: var(--space-1);
+}
 .chapter__art {
   position: absolute;
   inset: 0;
@@ -820,30 +829,17 @@
   background: var(--line);
   pointer-events: none;
 }
-@media (max-width: 24rem) {
-  .chapter__stations:not([hidden])::after {
-    content: "";
-    position: absolute;
-    z-index: var(--z-under);
-    inset-inline-start: calc(
-      var(--dir) * var(--bud)
-      - (var(--dir) + 1) / 2 * var(--menu-inset)
-    );
-    top: calc(50% - var(--paint-thin) / 2);
-    width: var(--menu-inset);
-    height: var(--paint-thin);
-    background: var(--line);
-    pointer-events: none;
-  }
-}
 .chapter__station {
   position: absolute;
   z-index: var(--z-float);
-  /* Mobile: under the brote, stacked by --fy (desk restores side --fy) */
+  /* Mobile: under the brote, stacked by --fy (desk restores side --fy).
+     Half a bloom lower than the peduncle's rows, so the last triangle's
+     centre sits on the end of its line: the stalk stops at its last bud.
+     --menu-hang and --open-stack carry the same half bloom (space-3). */
   inset-inline-start: calc(var(--dir) * var(--menu-bud));
   top: calc(
     50%
-    + var(--bloom) / 2
+    + var(--bloom)
     + var(--space-1)
     + var(--hang-pad, var(--space-0))
     + var(--fy) * var(--row-gap)

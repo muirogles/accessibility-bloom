@@ -227,7 +227,8 @@ La flor se abre cuando es verdad que está abierta.
 ## Garantías de accesibilidad
 
 WCAG 2.2 AA. Operable al 100 % con teclado, sin trampas y con foco siempre
-visible. Objetivos de 44x44 px como mínimo. Reflow hasta 400 % de zoom y
+visible: en el móvil nunca queda bajo los botones flotantes (2.4.11).
+Objetivos de 44x44 px como mínimo. Reflow hasta 400 % de zoom y
 320 px de ancho, sin scroll horizontal. Respeta prefers-reduced-motion,
 prefers-contrast y forced-colors: con colores forzados, la gramática
 conserva su color y toda la estructura —tallo, tronco, nudos, ramitas,
